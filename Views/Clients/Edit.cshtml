@@ -1,0 +1,40 @@
+@model Client
+@{ ViewData["Title"] = "Modifier client"; }
+
+<div class="card shadow-sm" style="max-width:600px">
+    <div class="card-header"><strong>Modifier — @Model.NomClient</strong></div>
+    <div class="card-body">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="IdClient" />
+            <div class="mb-3">
+                <label asp-for="NomClient" class="form-label"></label>
+                <input asp-for="NomClient" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="TypeClient" class="form-label"></label>
+                <select asp-for="TypeClient" class="form-select">
+                    <option>Artisan</option>
+                    <option>Agriculteur</option>
+                    <option>Vétérinaire</option>
+                    <option>Autre</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Adresse" class="form-label"></label>
+                <input asp-for="Adresse" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Telephone" class="form-label"></label>
+                <input asp-for="Telephone" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" type="email" />
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-warning">Mettre à jour</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

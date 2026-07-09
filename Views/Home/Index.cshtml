@@ -1,0 +1,227 @@
+@model IEnumerable<ErpAsp.Models.Echantillon>
+@{
+    ViewData["Title"] = "Tableau de bord";
+}
+
+<!-- ═══════════════ FILIÈRE LAIT ═══════════════ -->
+<div class="d-flex align-items-center mb-2">
+    <span class="badge bg-primary me-2 fs-6">Lait</span>
+    <h6 class="mb-0 text-muted">Filière Lait</h6>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-2">
+        <div class="card kpi-card kpi-primary shadow-sm">
+            <div class="card-body py-3">
+                <div class="text-muted small">Laiteries</div>
+                <div class="fs-3 fw-bold text-primary">@ViewBag.NbLaiteries</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-2">
+        <div class="card kpi-card kpi-primary shadow-sm">
+            <div class="card-body py-3">
+                <div class="text-muted small">Éleveurs</div>
+                <div class="fs-3 fw-bold text-primary">@ViewBag.NbEleveurs</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-2">
+        <div class="card kpi-card kpi-primary shadow-sm">
+            <div class="card-body py-3">
+                <div class="text-muted small">Tournées</div>
+                <div class="fs-3 fw-bold text-primary">@ViewBag.NbTournees</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-2">
+        <div class="card kpi-card kpi-primary shadow-sm">
+            <div class="card-body py-3">
+                <div class="text-muted small">Échantillons</div>
+                <div class="fs-3 fw-bold text-primary">@ViewBag.NbEchantillonsLait</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-2">
+        <div class="card kpi-card kpi-warning shadow-sm">
+            <div class="card-body py-3">
+                <div class="text-muted small">En attente</div>
+                <div class="fs-3 fw-bold text-warning">@ViewBag.NbLaitEnAttente</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-2">
+        <div class="card kpi-card kpi-danger shadow-sm">
+            <div class="card-body py-3">
+                <div class="text-muted small">Alertes inhibiteurs</div>
+                <div class="fs-3 fw-bold text-danger">@ViewBag.NbAlertesInhibiteurs</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ FILIÈRE BOISSONS ═══════════════ -->
+<div class="d-flex align-items-center mb-2">
+    <span class="badge bg-success me-2 fs-6">Boissons</span>
+    <h6 class="mb-0 text-muted">Filière Boissons</h6>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card kpi-card kpi-success shadow-sm">
+            <div class="card-body py-3">
+                <div class="text-muted small">Échantillons</div>
+                <div class="fs-3 fw-bold text-success">@ViewBag.NbEchantillonsBoissons</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card kpi-card kpi-warning shadow-sm">
+            <div class="card-body py-3">
+                <div class="text-muted small">En attente</div>
+                <div class="fs-3 fw-bold text-warning">@ViewBag.NbBoissonsEnAttente</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card kpi-card kpi-danger shadow-sm">
+            <div class="card-body py-3">
+                <div class="text-muted small">Non-conformes étiquetage</div>
+                <div class="fs-3 fw-bold text-danger">@ViewBag.NbNonConformes</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ FILIÈRE AGRONOMIE ═══════════════ -->
+<div class="d-flex align-items-center mb-2">
+    <span class="badge bg-warning text-dark me-2 fs-6">Agronomie</span>
+    <h6 class="mb-0 text-muted">Filière Agronomie</h6>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card kpi-card kpi-secondary shadow-sm" style="border-color:#ffc107">
+            <div class="card-body py-3">
+                <div class="text-muted small">Échantillons sols/fourrages</div>
+                <div class="fs-3 fw-bold" style="color:#d39e00">@ViewBag.NbEchantillonsAgro</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card kpi-card kpi-secondary shadow-sm" style="border-color:#ffc107">
+            <div class="card-body py-3">
+                <div class="text-muted small">En attente</div>
+                <div class="fs-3 fw-bold text-warning">@ViewBag.NbAgroEnAttente</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ FILIÈRE SANTÉ ANIMALE ═══════════════ -->
+<div class="d-flex align-items-center mb-2">
+    <span class="badge bg-danger me-2 fs-6">Santé Animale</span>
+    <h6 class="mb-0 text-muted">Filière Santé Animale</h6>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card kpi-card kpi-danger shadow-sm">
+            <div class="card-body py-3">
+                <div class="text-muted small">Analyses PCR/Sérologie</div>
+                <div class="fs-3 fw-bold text-danger">@ViewBag.NbEchantillonsSante</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card kpi-card kpi-warning shadow-sm">
+            <div class="card-body py-3">
+                <div class="text-muted small">En attente</div>
+                <div class="fs-3 fw-bold text-warning">@ViewBag.NbSanteEnAttente</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card kpi-card kpi-danger shadow-sm">
+            <div class="card-body py-3">
+                <div class="text-muted small">Résultats positifs</div>
+                <div class="fs-3 fw-bold text-danger">@ViewBag.NbPositifs</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ DERNIERS ÉCHANTILLONS ═══════════════ -->
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <strong><i class="bi bi-clock-history me-2"></i>Derniers échantillons (toutes filières)</strong>
+        <a asp-controller="Echantillons" asp-action="Index" class="btn btn-sm btn-outline-secondary">Voir tout</a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Filière</th>
+                        <th>Code-barres</th>
+                        <th>Client / Éleveur</th>
+                        <th>Date prélèvement</th>
+                        <th>Statut</th>
+                        <th>Alerte</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var e in Model)
+                    {
+                        <tr>
+                            <td>
+                                @switch (e.Filiere)
+                                {
+                                    case "Lait":
+                                        <span class="badge bg-primary">Lait</span>
+                                        break;
+                                    case "Boisson":
+                                        <span class="badge bg-success">Boissons</span>
+                                        break;
+                                    case "Agronomie":
+                                        <span class="badge bg-warning text-dark">Agronomie</span>
+                                        break;
+                                    default:
+                                        <span class="badge bg-danger">Santé Animale</span>
+                                        break;
+                                }
+                            </td>
+                            <td><a asp-controller="Echantillons" asp-action="Details" asp-route-id="@e.IdEchantillon">@e.CodeBarresAnonyme</a></td>
+                            <td>@(e.Eleveur?.NomExploitation ?? e.Client?.NomClient ?? "—")</td>
+                            <td>@e.DatePrelevement.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                @{
+                                    var cssStatut = e.StatutAnalyse switch {
+                                        "Validé" => "badge-statut-validé",
+                                        "En attente" => "badge-statut-en-attente",
+                                        _ => "badge-statut-en-cours"
+                                    };
+                                }
+                                <span class="badge @cssStatut">@e.StatutAnalyse</span>
+                            </td>
+                            <td>
+                                @if (e.ResultatAnalyse?.PresenceInhibiteurs == "Y")
+                                {
+                                    <span class="badge bg-danger"><i class="bi bi-exclamation-triangle-fill"></i> Inhibiteurs</span>
+                                }
+                                else if (e.ResultatBoisson?.ConformiteEtiquetage == "N")
+                                {
+                                    <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-triangle-fill"></i> Étiquetage</span>
+                                }
+                                else if (e.ResultatSanteAnimale?.InterpretationBiologiste == "Positif")
+                                {
+                                    <span class="badge bg-danger"><i class="bi bi-virus"></i> Positif</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">—</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

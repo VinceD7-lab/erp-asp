@@ -1,0 +1,37 @@
+@model TourneeRamassage
+@{ ViewData["Title"] = "Tournée du " + Model.DateTournee.ToString("dd/MM/yyyy"); }
+
+<div class="card shadow-sm mb-3" style="max-width:700px">
+    <div class="card-header"><strong>Tournée du @Model.DateTournee.ToString("dd/MM/yyyy")</strong></div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Chauffeur</dt><dd class="col-sm-8">@Model.NomChauffeur</dd>
+            <dt class="col-sm-4">Immatriculation</dt><dd class="col-sm-8">@(Model.ImmatriculationCamion ?? "—")</dd>
+            <dt class="col-sm-4">Statut température</dt>
+            <dd class="col-sm-8">
+                @if (Model.StatutTemperature == "Alerte") {
+                    <span class="badge bg-danger">@Model.StatutTemperature</span>
+                } else { <span class="badge bg-success">@(Model.StatutTemperature ?? "—")</span> }
+            </dd>
+        </dl>
+    </div>
+</div>
+
+@if (Model.Echantillons.Any())
+{
+    <h6>Échantillons collectés (@Model.Echantillons.Count)</h6>
+    <ul class="list-group" style="max-width:700px">
+        @foreach (var e in Model.Echantillons)
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                <span>@e.CodeBarresAnonyme — @e.Eleveur?.NomExploitation</span>
+                <span class="badge bg-secondary">@e.StatutAnalyse</span>
+            </li>
+        }
+    </ul>
+}
+
+<div class="mt-3 d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.IdTournee" class="btn btn-warning btn-sm">Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Retour</a>
+</div>

@@ -1,0 +1,29 @@
+@model ResultatSanteAnimale
+@{ ViewData["Title"] = "Résultat Santé Animale"; }
+
+<div class="card shadow-sm mb-3" style="max-width:700px">
+    <div class="card-header d-flex justify-content-between">
+        <strong>@(Model.RecherchePathogene ?? "Analyse Santé Animale")</strong>
+        <span>@Model.Echantillon?.CodeBarresAnonyme</span>
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-5">Client</dt><dd class="col-sm-7">@Model.Echantillon?.Client?.NomClient</dd>
+            <dt class="col-sm-5">Espèce cible</dt><dd class="col-sm-7">@Model.EspeceCible</dd>
+            <dt class="col-sm-5">Pathogène recherché</dt><dd class="col-sm-7">@(Model.RecherchePathogene ?? "—")</dd>
+            <dt class="col-sm-5">Méthode</dt><dd class="col-sm-7">@(Model.MethodeAnalyse ?? "—")</dd>
+            <dt class="col-sm-5">Index sérologique</dt><dd class="col-sm-7">@Model.ValeurIndexSerologique?.ToString("F3")</dd>
+            <dt class="col-sm-5">Interprétation</dt>
+            <dd class="col-sm-7">
+                @if (Model.InterpretationBiologiste == "Positif") { <span class="badge bg-danger fs-6">Positif</span> }
+                else if (Model.InterpretationBiologiste == "Négatif") { <span class="badge bg-success fs-6">Négatif</span> }
+                else { <span class="badge bg-warning text-dark fs-6">@Model.InterpretationBiologiste</span> }
+            </dd>
+            <dt class="col-sm-5">Date validation</dt><dd class="col-sm-7">@Model.DateValidation?.ToString("dd/MM/yyyy HH:mm")</dd>
+        </dl>
+    </div>
+</div>
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.IdResSante" class="btn btn-warning btn-sm">Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Retour</a>
+</div>

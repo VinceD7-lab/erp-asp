@@ -1,0 +1,17 @@
+# Build artifacts
+bin/
+obj/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Base de données locale (SQLite + fichiers WAL)
+lait.db
+lait.db-shm
+lait.db-wal
+
+# Secrets utilisateur .NET
+secrets.json

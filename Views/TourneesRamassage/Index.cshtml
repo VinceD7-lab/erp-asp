@@ -1,0 +1,41 @@
+@model IEnumerable<TourneeRamassage>
+@{ ViewData["Title"] = "Tournées de ramassage"; }
+
+<div class="d-flex justify-content-between mb-3">
+    <h5 class="mb-0"><i class="bi bi-truck me-2"></i>Tournées de ramassage</h5>
+    <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i>Nouvelle tournée</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>Date</th><th>Chauffeur</th><th>Immatriculation</th><th>Temp. statut</th><th>Nb échantillons</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.DateTournee.ToString("dd/MM/yyyy")</td>
+                    <td>@t.NomChauffeur</td>
+                    <td>@(t.ImmatriculationCamion ?? "—")</td>
+                    <td>
+                        @if (t.StatutTemperature == "Alerte")
+                        {
+                            <span class="badge bg-danger">@t.StatutTemperature</span>
+                        }
+                        else if (t.StatutTemperature != null)
+                        {
+                            <span class="badge bg-success">@t.StatutTemperature</span>
+                        }
+                    </td>
+                    <td>@t.Echantillons.Count</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@t.IdTournee" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i></a>
+                        <a asp-action="Edit" asp-route-id="@t.IdTournee" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                        <a asp-action="Delete" asp-route-id="@t.IdTournee" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

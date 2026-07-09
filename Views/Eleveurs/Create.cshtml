@@ -1,0 +1,44 @@
+@model Eleveur
+@{ ViewData["Title"] = "Nouvel éleveur"; }
+
+<div class="card shadow-sm" style="max-width:600px">
+    <div class="card-header"><strong>Nouvel éleveur</strong></div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="mb-3">
+                <label asp-for="NumeroCheptel" class="form-label"></label>
+                <input asp-for="NumeroCheptel" class="form-control" />
+                <span asp-validation-for="NumeroCheptel" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NomExploitation" class="form-label"></label>
+                <input asp-for="NomExploitation" class="form-control" />
+                <span asp-validation-for="NomExploitation" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NomResponsable" class="form-label"></label>
+                <input asp-for="NomResponsable" class="form-control" />
+                <span asp-validation-for="NomResponsable" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Adresse" class="form-label"></label>
+                <input asp-for="Adresse" class="form-control" />
+                <span asp-validation-for="Adresse" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Telephone" class="form-label"></label>
+                <input asp-for="Telephone" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="IdLaiterie" class="form-label">Laiterie</label>
+                <select asp-for="IdLaiterie" asp-items="ViewBag.Laiteries" class="form-select"><option value="">-- Choisir --</option></select>
+                <span asp-validation-for="IdLaiterie" class="text-danger"></span>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

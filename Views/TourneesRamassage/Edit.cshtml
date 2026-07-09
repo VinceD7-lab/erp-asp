@@ -1,0 +1,35 @@
+@model TourneeRamassage
+@{ ViewData["Title"] = "Modifier tournée"; }
+
+<div class="card shadow-sm" style="max-width:600px">
+    <div class="card-header"><strong>Modifier tournée du @Model.DateTournee.ToString("dd/MM/yyyy")</strong></div>
+    <div class="card-body">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="IdTournee" />
+            <div class="mb-3">
+                <label asp-for="NomChauffeur" class="form-label"></label>
+                <input asp-for="NomChauffeur" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="ImmatriculationCamion" class="form-label"></label>
+                <input asp-for="ImmatriculationCamion" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="DateTournee" class="form-label"></label>
+                <input asp-for="DateTournee" class="form-control" type="date" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="StatutTemperature" class="form-label"></label>
+                <select asp-for="StatutTemperature" class="form-select">
+                    <option value="">-- Non renseigné --</option>
+                    <option>Conforme</option>
+                    <option>Alerte</option>
+                </select>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-warning">Mettre à jour</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

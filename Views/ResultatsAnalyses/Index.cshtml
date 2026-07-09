@@ -1,0 +1,41 @@
+@model IEnumerable<ResultatAnalyse>
+@{ ViewData["Title"] = "Résultats d'analyses"; }
+
+<div class="d-flex justify-content-between mb-3">
+    <h5 class="mb-0"><i class="bi bi-clipboard2-data me-2"></i>Résultats d'analyses</h5>
+    <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i>Saisir résultat</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>Code-barres</th><th>Éleveur</th><th>TB (g/L)</th><th>TP (g/L)</th><th>Cel. somat.</th><th>Germes</th><th>Inhibiteurs</th><th>Point congél.</th><th>Validé le</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var r in Model)
+            {
+                <tr class="@(r.PresenceInhibiteurs == "Y" ? "table-danger" : "")">
+                    <td>@r.Echantillon?.CodeBarresAnonyme</td>
+                    <td>@r.Echantillon?.Eleveur?.NomExploitation</td>
+                    <td>@r.TauxButyreux?.ToString("F2")</td>
+                    <td>@r.TauxProteique?.ToString("F2")</td>
+                    <td>@r.CellulesSomatiques?.ToString("N0")</td>
+                    <td>@r.GermesTotaux?.ToString("N0")</td>
+                    <td>
+                        @if (r.PresenceInhibiteurs == "Y")
+                        { <span class="badge bg-danger">Positif</span> }
+                        else if (r.PresenceInhibiteurs == "N")
+                        { <span class="badge bg-success">Négatif</span> }
+                    </td>
+                    <td>@r.PointCongelation?.ToString("F3")</td>
+                    <td>@r.DateValidation?.ToString("dd/MM/yyyy")</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@r.IdResultat" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i></a>
+                        <a asp-action="Edit" asp-route-id="@r.IdResultat" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                        <a asp-action="Delete" asp-route-id="@r.IdResultat" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

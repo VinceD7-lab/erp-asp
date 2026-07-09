@@ -1,0 +1,39 @@
+@model IEnumerable<ResultatSanteAnimale>
+@{ ViewData["Title"] = "Résultats Santé Animale"; }
+
+<div class="d-flex justify-content-between mb-3">
+    <h5 class="mb-0"><i class="bi bi-heart-pulse me-2 text-danger"></i>Résultats d'analyses — Santé Animale</h5>
+    <a asp-action="Create" class="btn btn-danger btn-sm"><i class="bi bi-plus-circle me-1"></i>Saisir résultat</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>Code-barres</th><th>Client</th><th>Espèce</th><th>Pathogène</th><th>Méthode</th><th>Index sérol.</th><th>Interprétation</th><th>Validé le</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var r in Model)
+            {
+                <tr class="@(r.InterpretationBiologiste == "Positif" ? "table-danger" : "")">
+                    <td>@r.Echantillon?.CodeBarresAnonyme</td>
+                    <td>@r.Echantillon?.Client?.NomClient</td>
+                    <td>@(r.EspeceCible ?? "—")</td>
+                    <td>@(r.RecherchePathogene ?? "—")</td>
+                    <td>@(r.MethodeAnalyse ?? "—")</td>
+                    <td>@r.ValeurIndexSerologique?.ToString("F3")</td>
+                    <td>
+                        @if (r.InterpretationBiologiste == "Positif") { <span class="badge bg-danger">Positif</span> }
+                        else if (r.InterpretationBiologiste == "Négatif") { <span class="badge bg-success">Négatif</span> }
+                        else if (r.InterpretationBiologiste == "Douteux") { <span class="badge bg-warning text-dark">Douteux</span> }
+                    </td>
+                    <td>@r.DateValidation?.ToString("dd/MM/yyyy")</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@r.IdResSante" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i></a>
+                        <a asp-action="Edit" asp-route-id="@r.IdResSante" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                        <a asp-action="Delete" asp-route-id="@r.IdResSante" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

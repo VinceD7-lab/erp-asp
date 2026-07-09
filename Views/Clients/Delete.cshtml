@@ -1,0 +1,16 @@
+@model Client
+@{ ViewData["Title"] = "Supprimer client"; }
+
+<div class="card border-danger shadow-sm" style="max-width:500px">
+    <div class="card-header bg-danger text-white">Confirmer la suppression</div>
+    <div class="card-body">
+        <p>Supprimer <strong>@Model.NomClient</strong> (@Model.TypeClient) ?</p>
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="IdClient" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Supprimer</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

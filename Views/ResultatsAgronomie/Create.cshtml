@@ -1,0 +1,32 @@
+@model ResultatAgronomie
+@{ ViewData["Title"] = "Résultat Agronomie"; }
+
+<div class="card shadow-sm" style="max-width:600px">
+    <div class="card-header"><strong>Nouveau résultat — Agronomie & Sols</strong></div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="mb-3">
+                <label asp-for="IdEchantillon" class="form-label">Échantillon</label>
+                <select asp-for="IdEchantillon" asp-items="ViewBag.Echantillons" class="form-select"><option value="">-- Choisir --</option></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TypeSupport" class="form-label"></label>
+                <input asp-for="TypeSupport" class="form-control" placeholder="Ex: Sol de prairie, Fourrage Maïs, Lisier…" />
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6 mb-3"><label asp-for="PhSol" class="form-label"></label><input asp-for="PhSol" class="form-control" type="number" step="0.1" /></div>
+                <div class="col-md-6 mb-3"><label asp-for="MatiereOrganique" class="form-label"></label><input asp-for="MatiereOrganique" class="form-control" type="number" step="0.01" /></div>
+                <div class="col-md-6 mb-3"><label asp-for="ReliquatAzoteN" class="form-label"></label><input asp-for="ReliquatAzoteN" class="form-control" type="number" step="0.1" /></div>
+                <div class="col-md-6 mb-3"><label asp-for="PhosphoreP2O5" class="form-label"></label><input asp-for="PhosphoreP2O5" class="form-control" type="number" step="0.1" /></div>
+                <div class="col-md-6 mb-3"><label asp-for="PotassiumK2O" class="form-label"></label><input asp-for="PotassiumK2O" class="form-control" type="number" step="0.1" /></div>
+                <div class="col-md-6 mb-3"><label asp-for="ValeurUclFourrage" class="form-label"></label><input asp-for="ValeurUclFourrage" class="form-control" type="number" step="0.01" /></div>
+            </div>
+            <div class="mb-3"><label asp-for="DateValidation" class="form-label"></label><input asp-for="DateValidation" class="form-control" type="datetime-local" /></div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-warning text-dark">Enregistrer</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

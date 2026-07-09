@@ -1,0 +1,40 @@
+@model Eleveur
+@{ ViewData["Title"] = "Modifier éleveur"; }
+
+<div class="card shadow-sm" style="max-width:600px">
+    <div class="card-header"><strong>Modifier — @Model.NomExploitation</strong></div>
+    <div class="card-body">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="IdEleveur" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="mb-3">
+                <label asp-for="NumeroCheptel" class="form-label"></label>
+                <input asp-for="NumeroCheptel" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="NomExploitation" class="form-label"></label>
+                <input asp-for="NomExploitation" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="NomResponsable" class="form-label"></label>
+                <input asp-for="NomResponsable" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Adresse" class="form-label"></label>
+                <input asp-for="Adresse" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Telephone" class="form-label"></label>
+                <input asp-for="Telephone" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="IdLaiterie" class="form-label">Laiterie</label>
+                <select asp-for="IdLaiterie" asp-items="ViewBag.Laiteries" class="form-select"></select>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-warning">Mettre à jour</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

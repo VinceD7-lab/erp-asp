@@ -1,0 +1,21 @@
+@model Client
+@{ ViewData["Title"] = Model.NomClient; }
+
+<div class="card shadow-sm mb-3" style="max-width:700px">
+    <div class="card-header d-flex justify-content-between">
+        <strong>@Model.NomClient</strong>
+        <span class="badge bg-secondary">@Model.TypeClient</span>
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Adresse</dt><dd class="col-sm-8">@(Model.Adresse ?? "—")</dd>
+            <dt class="col-sm-4">Téléphone</dt><dd class="col-sm-8">@(Model.Telephone ?? "—")</dd>
+            <dt class="col-sm-4">Email</dt><dd class="col-sm-8">@(Model.Email ?? "—")</dd>
+            <dt class="col-sm-4">Échantillons</dt><dd class="col-sm-8">@Model.Echantillons.Count</dd>
+        </dl>
+    </div>
+</div>
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.IdClient" class="btn btn-warning btn-sm">Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Retour</a>
+</div>

@@ -1,0 +1,37 @@
+@model IEnumerable<ResultatAgronomie>
+@{ ViewData["Title"] = "Résultats Agronomie"; }
+
+<div class="d-flex justify-content-between mb-3">
+    <h5 class="mb-0"><i class="bi bi-flower1 me-2 text-warning"></i>Résultats d'analyses — Agronomie & Sols</h5>
+    <a asp-action="Create" class="btn btn-warning btn-sm text-dark"><i class="bi bi-plus-circle me-1"></i>Saisir résultat</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>Code-barres</th><th>Client</th><th>Support</th><th>pH sol</th><th>MO (%)</th><th>N (kg/ha)</th><th>P2O5</th><th>K2O</th><th>UCL fourrage</th><th>Validé le</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Echantillon?.CodeBarresAnonyme</td>
+                    <td>@r.Echantillon?.Client?.NomClient</td>
+                    <td>@(r.TypeSupport ?? "—")</td>
+                    <td class="@(r.PhSol < 6.0m || r.PhSol > 7.5m ? "text-warning fw-bold" : "")">@r.PhSol?.ToString("F1")</td>
+                    <td>@r.MatiereOrganique?.ToString("F1")</td>
+                    <td>@r.ReliquatAzoteN?.ToString("F1")</td>
+                    <td>@r.PhosphoreP2O5?.ToString("F1")</td>
+                    <td>@r.PotassiumK2O?.ToString("F1")</td>
+                    <td>@(r.ValeurUclFourrage?.ToString("F2") ?? "—")</td>
+                    <td>@r.DateValidation?.ToString("dd/MM/yyyy")</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@r.IdResAgro" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i></a>
+                        <a asp-action="Edit" asp-route-id="@r.IdResAgro" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                        <a asp-action="Delete" asp-route-id="@r.IdResAgro" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

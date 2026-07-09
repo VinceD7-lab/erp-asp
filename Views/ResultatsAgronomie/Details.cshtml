@@ -1,0 +1,22 @@
+@model ResultatAgronomie
+@{ ViewData["Title"] = "Résultat Agronomie"; }
+
+<div class="card shadow-sm mb-3" style="max-width:700px">
+    <div class="card-header"><strong>@(Model.TypeSupport ?? "Analyse agronomique")</strong> — @Model.Echantillon?.CodeBarresAnonyme</div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-5">Client</dt><dd class="col-sm-7">@Model.Echantillon?.Client?.NomClient</dd>
+            <dt class="col-sm-5">pH sol</dt><dd class="col-sm-7 @(Model.PhSol < 6.0m || Model.PhSol > 7.5m ? "text-warning fw-bold" : "")">@Model.PhSol?.ToString("F1")</dd>
+            <dt class="col-sm-5">Matière organique</dt><dd class="col-sm-7">@Model.MatiereOrganique?.ToString("F2") %</dd>
+            <dt class="col-sm-5">Reliquat azote N</dt><dd class="col-sm-7">@Model.ReliquatAzoteN?.ToString("F1") kg/ha</dd>
+            <dt class="col-sm-5">Phosphore P2O5</dt><dd class="col-sm-7">@Model.PhosphoreP2O5?.ToString("F1")</dd>
+            <dt class="col-sm-5">Potassium K2O</dt><dd class="col-sm-7">@Model.PotassiumK2O?.ToString("F1")</dd>
+            <dt class="col-sm-5">Valeur UCL fourrage</dt><dd class="col-sm-7">@(Model.ValeurUclFourrage?.ToString("F2") ?? "—")</dd>
+            <dt class="col-sm-5">Date validation</dt><dd class="col-sm-7">@Model.DateValidation?.ToString("dd/MM/yyyy HH:mm")</dd>
+        </dl>
+    </div>
+</div>
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.IdResAgro" class="btn btn-warning btn-sm text-dark">Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Retour</a>
+</div>

@@ -1,0 +1,49 @@
+@model ResultatAnalyse
+@{ ViewData["Title"] = "Modifier résultat"; }
+
+<div class="card shadow-sm" style="max-width:600px">
+    <div class="card-header"><strong>Modifier résultat</strong></div>
+    <div class="card-body">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="IdResultat" />
+            <input type="hidden" asp-for="IdEchantillon" />
+            <div class="row g-3">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="TauxButyreux" class="form-label"></label>
+                    <input asp-for="TauxButyreux" class="form-control" type="number" step="0.01" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="TauxProteique" class="form-label"></label>
+                    <input asp-for="TauxProteique" class="form-control" type="number" step="0.01" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CellulesSomatiques" class="form-label"></label>
+                    <input asp-for="CellulesSomatiques" class="form-control" type="number" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="GermesTotaux" class="form-label"></label>
+                    <input asp-for="GermesTotaux" class="form-control" type="number" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="PresenceInhibiteurs" class="form-label"></label>
+                    <select asp-for="PresenceInhibiteurs" class="form-select">
+                        <option value="N">N — Négatif</option>
+                        <option value="Y">Y — Positif</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="PointCongelation" class="form-label"></label>
+                    <input asp-for="PointCongelation" class="form-control" type="number" step="0.001" />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DateValidation" class="form-label"></label>
+                <input asp-for="DateValidation" class="form-control" type="datetime-local" />
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-warning">Mettre à jour</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

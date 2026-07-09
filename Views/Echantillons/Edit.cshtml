@@ -1,0 +1,43 @@
+@model Echantillon
+@{ ViewData["Title"] = "Modifier échantillon"; }
+
+<div class="card shadow-sm" style="max-width:600px">
+    <div class="card-header"><strong>Modifier — @Model.CodeBarresAnonyme</strong></div>
+    <div class="card-body">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="IdEchantillon" />
+            <div class="mb-3">
+                <label asp-for="CodeBarresAnonyme" class="form-label"></label>
+                <input asp-for="CodeBarresAnonyme" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="DatePrelevement" class="form-label"></label>
+                <input asp-for="DatePrelevement" class="form-control" type="datetime-local" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="TemperatureReception" class="form-label"></label>
+                <input asp-for="TemperatureReception" class="form-control" type="number" step="0.1" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="StatutAnalyse" class="form-label"></label>
+                <select asp-for="StatutAnalyse" class="form-select">
+                    <option>En attente</option>
+                    <option>En cours</option>
+                    <option>Validé</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="IdEleveur" class="form-label">Éleveur</label>
+                <select asp-for="IdEleveur" asp-items="ViewBag.Eleveurs" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="IdTournee" class="form-label">Tournée</label>
+                <select asp-for="IdTournee" asp-items="ViewBag.Tournees" class="form-select"></select>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-warning">Mettre à jour</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,20 @@
+@model Eleveur
+@{ ViewData["Title"] = Model.NomExploitation; }
+
+<div class="card shadow-sm mb-3" style="max-width:700px">
+    <div class="card-header"><strong>@Model.NomExploitation</strong></div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">N° Cheptel</dt><dd class="col-sm-8">@Model.NumeroCheptel</dd>
+            <dt class="col-sm-4">Responsable</dt><dd class="col-sm-8">@Model.NomResponsable</dd>
+            <dt class="col-sm-4">Adresse</dt><dd class="col-sm-8">@Model.Adresse</dd>
+            <dt class="col-sm-4">Téléphone</dt><dd class="col-sm-8">@(Model.Telephone ?? "—")</dd>
+            <dt class="col-sm-4">Laiterie</dt><dd class="col-sm-8">@Model.Laiterie?.RaisonSociale</dd>
+            <dt class="col-sm-4">Échantillons</dt><dd class="col-sm-8">@Model.Echantillons.Count</dd>
+        </dl>
+    </div>
+</div>
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.IdEleveur" class="btn btn-warning btn-sm">Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Retour</a>
+</div>

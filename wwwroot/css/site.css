@@ -1,0 +1,28 @@
+#sidebar {
+    min-height: 100vh;
+    width: 240px;
+    min-width: 240px;
+}
+
+#page-content {
+    min-height: 100vh;
+    background-color: #f8f9fa;
+}
+
+.kpi-card {
+    border-left: 4px solid;
+    transition: transform 0.15s;
+}
+.kpi-card:hover { transform: translateY(-2px); }
+.kpi-card.kpi-primary  { border-color: #0d6efd; }
+.kpi-card.kpi-success  { border-color: #198754; }
+.kpi-card.kpi-warning  { border-color: #ffc107; }
+.kpi-card.kpi-danger   { border-color: #dc3545; }
+.kpi-card.kpi-info     { border-color: #0dcaf0; }
+.kpi-card.kpi-secondary{ border-color: #6c757d; }
+
+.badge-statut-validé    { background-color: #198754; }
+.badge-statut-en-attente{ background-color: #ffc107; color: #000; }
+.badge-statut-en-cours  { background-color: #0dcaf0; color: #000; }
+
+table thead { background-color: #343a40; color: #fff; }

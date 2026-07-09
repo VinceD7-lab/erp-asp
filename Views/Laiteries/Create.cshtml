@@ -1,0 +1,33 @@
+@model Laiterie
+@{ ViewData["Title"] = "Nouvelle laiterie"; }
+
+<div class="card shadow-sm" style="max-width:600px">
+    <div class="card-header"><strong>Nouvelle laiterie</strong></div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="mb-3">
+                <label asp-for="RaisonSociale" class="form-label"></label>
+                <input asp-for="RaisonSociale" class="form-control" />
+                <span asp-validation-for="RaisonSociale" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="CodeAgreage" class="form-label"></label>
+                <input asp-for="CodeAgreage" class="form-control" />
+                <span asp-validation-for="CodeAgreage" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Adresse" class="form-label"></label>
+                <input asp-for="Adresse" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="EmailContact" class="form-label"></label>
+                <input asp-for="EmailContact" class="form-control" type="email" />
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

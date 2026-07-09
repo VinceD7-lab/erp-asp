@@ -1,0 +1,35 @@
+@model Laiterie
+@{ ViewData["Title"] = Model.RaisonSociale; }
+
+<div class="card shadow-sm mb-3" style="max-width:700px">
+    <div class="card-header d-flex justify-content-between">
+        <strong>@Model.RaisonSociale</strong>
+        <span class="badge bg-secondary">@Model.CodeAgreage</span>
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Adresse</dt><dd class="col-sm-8">@(Model.Adresse ?? "—")</dd>
+            <dt class="col-sm-4">Email contact</dt><dd class="col-sm-8">@(Model.EmailContact ?? "—")</dd>
+            <dt class="col-sm-4">Éleveurs rattachés</dt><dd class="col-sm-8">@Model.Eleveurs.Count</dd>
+        </dl>
+    </div>
+</div>
+
+@if (Model.Eleveurs.Any())
+{
+    <h6>Éleveurs</h6>
+    <ul class="list-group" style="max-width:700px">
+        @foreach (var e in Model.Eleveurs)
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                <span>@e.NomExploitation (@e.NumeroCheptel)</span>
+                <a asp-controller="Eleveurs" asp-action="Details" asp-route-id="@e.IdEleveur" class="btn btn-sm btn-outline-info">Voir</a>
+            </li>
+        }
+    </ul>
+}
+
+<div class="mt-3 d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.IdLaiterie" class="btn btn-warning btn-sm">Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Retour</a>
+</div>

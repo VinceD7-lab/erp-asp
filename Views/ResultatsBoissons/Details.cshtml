@@ -1,0 +1,27 @@
+@model ResultatBoisson
+@{ ViewData["Title"] = "Résultat Boisson"; }
+
+<div class="card shadow-sm mb-3" style="max-width:700px">
+    <div class="card-header d-flex justify-content-between">
+        <strong>@(Model.TypeBoisson ?? "Boisson")</strong>
+        <span>@Model.Echantillon?.CodeBarresAnonyme — @Model.Echantillon?.Client?.NomClient</span>
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-5">Degré alcool</dt><dd class="col-sm-7">@Model.DegreAlcool?.ToString("F2") % Vol</dd>
+            <dt class="col-sm-5">Sucres résiduels</dt><dd class="col-sm-7">@Model.TauxSucresResiduels?.ToString("F2") g/L</dd>
+            <dt class="col-sm-5">Acidité totale</dt><dd class="col-sm-7">@Model.AciditeTotale?.ToString("F2") g/L</dd>
+            <dt class="col-sm-5">CO2 / Gazéification</dt><dd class="col-sm-7">@Model.PresenceCO2?.ToString("F2")</dd>
+            <dt class="col-sm-5">Conformité étiquetage</dt>
+            <dd class="col-sm-7">
+                @if (Model.ConformiteEtiquetage == "Y") { <span class="badge bg-success">Conforme</span> }
+                else if (Model.ConformiteEtiquetage == "N") { <span class="badge bg-warning text-dark">Non conforme</span> }
+            </dd>
+            <dt class="col-sm-5">Date validation</dt><dd class="col-sm-7">@Model.DateValidation?.ToString("dd/MM/yyyy HH:mm")</dd>
+        </dl>
+    </div>
+</div>
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.IdResBoisson" class="btn btn-warning btn-sm">Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Retour</a>
+</div>

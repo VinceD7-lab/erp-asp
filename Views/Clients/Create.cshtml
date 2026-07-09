@@ -1,0 +1,43 @@
+@model Client
+@{ ViewData["Title"] = "Nouveau client"; }
+
+<div class="card shadow-sm" style="max-width:600px">
+    <div class="card-header"><strong>Nouveau client</strong></div>
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="mb-3">
+                <label asp-for="NomClient" class="form-label"></label>
+                <input asp-for="NomClient" class="form-control" />
+                <span asp-validation-for="NomClient" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TypeClient" class="form-label"></label>
+                <select asp-for="TypeClient" class="form-select">
+                    <option value="">-- Choisir --</option>
+                    <option>Artisan</option>
+                    <option>Agriculteur</option>
+                    <option>Vétérinaire</option>
+                    <option>Autre</option>
+                </select>
+                <span asp-validation-for="TypeClient" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Adresse" class="form-label"></label>
+                <input asp-for="Adresse" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Telephone" class="form-label"></label>
+                <input asp-for="Telephone" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" type="email" />
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

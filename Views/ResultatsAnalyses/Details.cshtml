@@ -1,0 +1,40 @@
+@model ResultatAnalyse
+@{ ViewData["Title"] = "Résultat analyse"; }
+
+<div class="card shadow-sm mb-3" style="max-width:700px">
+    <div class="card-header d-flex justify-content-between">
+        <strong>Résultat d'analyse</strong>
+        <span>Échantillon : @Model.Echantillon?.CodeBarresAnonyme</span>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-sm-6">
+                <h6 class="text-success">Qualité du lait</h6>
+                <dl class="row">
+                    <dt class="col-6">Taux butyreux</dt><dd class="col-6">@Model.TauxButyreux?.ToString("F2") g/L</dd>
+                    <dt class="col-6">Taux protéique</dt><dd class="col-6">@Model.TauxProteique?.ToString("F2") g/L</dd>
+                    <dt class="col-6">Point congélation</dt><dd class="col-6">@Model.PointCongelation?.ToString("F3") °C</dd>
+                </dl>
+            </div>
+            <div class="col-sm-6">
+                <h6 class="text-danger">Hygiène & Santé</h6>
+                <dl class="row">
+                    <dt class="col-6">Cellules somatiques</dt><dd class="col-6 @(Model.CellulesSomatiques > 400000 ? "text-danger fw-bold" : "")">@Model.CellulesSomatiques?.ToString("N0")</dd>
+                    <dt class="col-6">Germes totaux</dt><dd class="col-6 @(Model.GermesTotaux > 30000 ? "text-danger fw-bold" : "")">@Model.GermesTotaux?.ToString("N0")</dd>
+                    <dt class="col-6">Inhibiteurs</dt>
+                    <dd class="col-6">
+                        @if (Model.PresenceInhibiteurs == "Y") { <span class="badge bg-danger">Positif — INTERDIT</span> }
+                        else { <span class="badge bg-success">Négatif</span> }
+                    </dd>
+                </dl>
+            </div>
+        </div>
+        <hr />
+        <small class="text-muted">Validé le @Model.DateValidation?.ToString("dd/MM/yyyy HH:mm")</small>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.IdResultat" class="btn btn-warning btn-sm">Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Retour</a>
+</div>

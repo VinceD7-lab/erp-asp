@@ -1,0 +1,53 @@
+@model Echantillon
+@{ ViewData["Title"] = "Échantillon " + Model.CodeBarresAnonyme; }
+
+<div class="card shadow-sm mb-3" style="max-width:700px">
+    <div class="card-header"><strong>@Model.CodeBarresAnonyme</strong></div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-5">Date prélèvement</dt><dd class="col-sm-7">@Model.DatePrelevement.ToString("dd/MM/yyyy HH:mm")</dd>
+            <dt class="col-sm-5">Température réception</dt>
+            <dd class="col-sm-7 @(Model.TemperatureReception > 4 ? "text-danger fw-bold" : "")">
+                @Model.TemperatureReception?.ToString("F1") °C
+                @if (Model.TemperatureReception > 4) { <span class="badge bg-danger ms-2">Hors norme</span> }
+            </dd>
+            <dt class="col-sm-5">Statut</dt><dd class="col-sm-7">@Model.StatutAnalyse</dd>
+            <dt class="col-sm-5">Éleveur</dt><dd class="col-sm-7">@Model.Eleveur?.NomExploitation (@Model.Eleveur?.Laiterie?.RaisonSociale)</dd>
+            <dt class="col-sm-5">Tournée</dt><dd class="col-sm-7">@Model.TourneeRamassage?.NomChauffeur — @Model.TourneeRamassage?.DateTournee.ToString("dd/MM/yyyy")</dd>
+        </dl>
+    </div>
+</div>
+
+@if (Model.ResultatAnalyse != null)
+{
+    var r = Model.ResultatAnalyse;
+    <div class="card shadow-sm mb-3" style="max-width:700px">
+        <div class="card-header"><strong><i class="bi bi-clipboard2-data me-2"></i>Résultats d'analyse</strong></div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-sm-6"><dl class="mb-0">
+                    <dt>Taux butyreux</dt><dd>@r.TauxButyreux?.ToString("F2") g/L</dd>
+                    <dt>Taux protéique</dt><dd>@r.TauxProteique?.ToString("F2") g/L</dd>
+                    <dt>Cellules somatiques</dt><dd>@r.CellulesSomatiques?.ToString("N0")</dd>
+                </dl></div>
+                <div class="col-sm-6"><dl class="mb-0">
+                    <dt>Germes totaux</dt><dd>@r.GermesTotaux?.ToString("N0")</dd>
+                    <dt>Inhibiteurs</dt><dd>@(r.PresenceInhibiteurs == "Y" ? "⚠️ Positif" : "✅ Négatif")</dd>
+                    <dt>Point congélation</dt><dd>@r.PointCongelation?.ToString("F3") °C</dd>
+                </dl></div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning" style="max-width:700px">
+        Aucun résultat d'analyse disponible.
+        <a asp-controller="ResultatsAnalyses" asp-action="Create" class="alert-link">Saisir les résultats</a>
+    </div>
+}
+
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.IdEchantillon" class="btn btn-warning btn-sm">Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Retour</a>
+</div>
